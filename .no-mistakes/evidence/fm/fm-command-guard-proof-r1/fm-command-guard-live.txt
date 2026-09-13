@@ -1,0 +1,9 @@
+{"schema":"fm-command-guard-proof.v1","command":"send","verified":true,"guards":["spawn-generation","endpoint","remote-host"]}
+$ FM_HOME=... bin/fm-control.sh --guard-capabilities --json
+{"schema":"fm-command-guard-proof.v1","command":"control","verified":true,"guards":["spawn-generation"]}
+probe state unchanged: yes
+inexact send argv: rc=1 output=error: target '--guard-capabilities' is not resolvable (tried meta=/tmp/fm-guard-evidence.S4A92r/home/state/--guard-capabilities.meta; metadata window/terminal lookup; backend=none). Use fm---guard-capabilities for a recorded task/lane, or pass a well-formed explicit backend target such as session:window.
+stale send generation: rc=1 inbox=absent output=error: steer not sent to t1: the task retired or changed endpoint during target resolution
+stale control generation: rc=1 output=error: task t1's current spawn generation does not match FM_CONTROL_EXPECTED_SPAWN_GEN; refusing before lifecycle action
+matching control generation without live endpoint: rc=1 output=error: no agent is running at task t1's recorded endpoint (state: missing); there is nothing to interrupt
+empty state probe: rc=1 output=error: fm-control cannot prove command guards for an unreadable home, state directory, or metadata
